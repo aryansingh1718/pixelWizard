@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASA Cafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Baloo 2', cursive;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+      background-size: 1000% 1000%;
+      animation: bgAnimation 15s ease infinite;
+      color: #333;
+    }
+
+    @keyframes bgAnimation {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header {
+      background: linear-gradient(to right, #ff5f6d, #ffc371);
+      padding: 25px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ---------- Stylish Headings ---------- */
+    h1 {
+     font-family: 'Fredoka One', cursive;
+  font-size: 4rem;
+  color: #ffffff;
+  background: linear-gradient(to right, #00f260, #0575e6); /* Bright green → Blue */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 3px 3px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+    }
+
+    h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #ff6ec4, #7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px rgba(0,0,0,0.2);
+      margin-bottom: 25px;
+    }
+
+    h3 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.6rem;
+      background: linear-gradient(to right, #42e695, #3bb2b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 1px 1px rgba(0,0,0,0.15);
+      margin-bottom: 10px;
+    }
+    /* -------------------------------------- */
+
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      margin: 0 18px;
+      text-decoration: none;
+      color: white;
+      font-size: 1.3rem;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    nav a:hover {
+      color: #333;
+      transform: scale(1.2);
+    }
+
+    section {
+      padding: 60px 25px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      transition: transform 0.4s, background 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: #fef4f4;
+    }
+
+    .recipe-btn {
+      margin-top: 10px;
+      background: linear-gradient(to right, #ff5f6d, #ffc371);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .recipe-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(to right, #ffc371, #ff5f6d);
+    }
+
+    footer {
+      text-align: center;
+      background: #333;
+      color: white;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* Funky Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      padding-top: 100px;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      animation: fadeIn 0.5s;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .modal-content {
+      background: #fff5f7;
+      margin: auto;
+      padding: 20px;
+      border-radius: 20px;
+      width: 60%;
+      text-align: center;
+      position: relative;
+      animation: zoomIn 0.5s;
+    }
+
+    @keyframes zoomIn {
+      from {transform: scale(0.7);}
+      to {transform: scale(1);}
+    }
+
+    .close {
+      position: absolute;
+      right: 20px;
+      top: 10px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #ff5f6d;
+    }
+
+    .recipe-steps {
+      text-align: left;
+      margin: 20px 0;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .review-box {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .review-box textarea {
+      width: 100%;
+      height: 80px;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 1rem;
+      border: 2px solid #ff9a9e;
+      resize: none;
+    }
+
+    .review-box button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      background: linear-gradient(to right, #ff5f6d, #ffc371);
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ASA CAFE</h1>
+    <nav>
+      <a href="#snacks">Snacks</a>
+      <a href="#meals">Meals</a>
+      <a href="#beverages">Beverages</a>
+    </nav>
+  </header>
+
+  <!-- Snacks Section -->
+  <section id="snacks">
+    <h2 class="section-title">Snacks</h2>
+    <div class="menu">
+      <div class="card">
+        <h3>Samosa</h3>
+        <p>Crispy triangles stuffed with spiced potato filling.</p>
+        <button class="recipe-btn" data-recipe="samosa">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Kachori</h3>
+        <p>Golden fried pastry filled with lentils and spices.</p>
+        <button class="recipe-btn" data-recipe="kachori">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Matthi</h3>
+        <p>Crunchy flour crackers, spiced and fried till crisp.</p>
+        <button class="recipe-btn" data-recipe="matthi">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Pakora</h3>
+        <p>Deep fried fritters made with veggies & gram flour.</p>
+        <button class="recipe-btn" data-recipe="pakora">View Recipe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meals Section -->
+  <section id="meals">
+    <h2 class="section-title">Meals</h2>
+    <div class="menu">
+      <div class="card">
+        <h3>Rajma Chawal</h3>
+        <p>Kidney beans curry with steamed rice.</p>
+        <button class="recipe-btn" data-recipe="rajma">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Chole Bhature</h3>
+        <p>Spicy chickpeas with fluffy fried bread.</p>
+        <button class="recipe-btn" data-recipe="chole">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Palak Paneer</h3>
+        <p>Spinach curry cooked with soft paneer cubes.</p>
+        <button class="recipe-btn" data-recipe="palak">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Dal Makhani</h3>
+        <p>Creamy black lentils simmered overnight.</p>
+        <button class="recipe-btn" data-recipe="dal">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Chicken Chilly</h3>
+        <p>Spicy Indo-Chinese chicken in thick sauce.</p>
+        <button class="recipe-btn" data-recipe="chicken">View Recipe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beverages Section -->
+  <section id="beverages">
+    <h2 class="section-title">Beverages</h2>
+    <div class="menu">
+      <div class="card">
+        <h3>Masala Chai</h3>
+        <p>Spiced Indian tea brewed with milk.</p>
+        <button class="recipe-btn" data-recipe="chai">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Cold Coffee</h3>
+        <p>Chilled blend of coffee, milk & ice cream.</p>
+        <button class="recipe-btn" data-recipe="coffee">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Green Tea</h3>
+        <p>Refreshing & healthy hot brew.</p>
+        <button class="recipe-btn" data-recipe="green">View Recipe</button>
+      </div>
+      <div class="card">
+        <h3>Lemonade</h3>
+        <p>Cool drink made with lemon, sugar & soda.</p>
+        <button class="recipe-btn" data-recipe="lemon">View Recipe</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>ASA Cafe by AAYUSH SS AND ARYAN | Serving Taste & Love ❤</p> 
+  </footer>
+
+  <!-- Recipe Modal -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="recipeTitle"></h2>
+      <div class="recipe-steps" id="recipeSteps"></div>
+      <div class="review-box">
+        <h3>Customer Review ✍</h3>
+        <textarea placeholder="Write your review..."></textarea>
+        <button>Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const recipes = {
+      samosa: [
+        "Boil & mash potatoes with spices.",
+        "Prepare dough with flour & water.",
+        "Roll dough, cut into triangles.",
+        "Fill with potato mix, fold & seal.",
+        "Deep fry until golden crispy!"
+      ],
+      kachori: [
+        "Make dough with flour & oil.",
+        "Prepare spicy lentil stuffing.",
+        "Roll small circles & stuff filling.",
+        "Seal edges carefully.",
+        "Fry till crispy & puffed up!"
+      ],
+      matthi: [
+        "Mix flour, ajwain & ghee.",
+        "Add water & knead dough.",
+        "Roll into small discs.",
+        "Prick with fork to avoid puffing.",
+        "Fry until golden crisp!"
+      ],
+      pakora: [
+        "Slice veggies (onion, potato, spinach).",
+        "Prepare gram flour batter with spices.",
+        "Dip veggies in batter.",
+        "Fry until golden & crunchy.",
+        "Serve hot with chutney!"
+      ],
+      rajma: [
+        "Soak rajma overnight.",
+        "Pressure cook with water.",
+        "Make onion-tomato masala.",
+        "Add boiled rajma & simmer.",
+        "Serve with steamed rice!"
+      ],
+      chole: [
+        "Soak chickpeas overnight.",
+        "Pressure cook till soft.",
+        "Prepare onion-tomato gravy.",
+        "Add chole & spices, simmer.",
+        "Serve with fluffy bhature!"
+      ],
+      palak: [
+        "Blanch spinach & make puree.",
+        "Sauté onion, tomato & spices.",
+        "Add spinach puree & simmer.",
+        "Add paneer cubes gently.",
+        "Serve hot with naan!"
+      ],
+      dal: [
+        "Soak urad dal overnight.",
+        "Cook with water till soft.",
+        "Prepare butter-onion masala.",
+        "Simmer with dal & cream.",
+        "Serve hot with rice/roti!"
+      ],
+      chicken: [
+        "Marinate chicken with spices.",
+        "Fry till golden brown.",
+        "Prepare Indo-Chinese sauce.",
+        "Add chicken & stir fry.",
+        "Serve with fried rice!"
+      ],
+      chai: [
+        "Boil water with ginger & spices.",
+        "Add tea leaves & let simmer.",
+        "Pour in milk & sugar.",
+        "Boil until strong aroma.",
+        "Serve hot masala chai!"
+      ],
+      coffee: [
+        "Blend coffee with milk & sugar.",
+        "Add ice cubes & ice cream.",
+        "Blend until frothy.",
+        "Pour in glass, add choco syrup.",
+        "Enjoy chilled delight!"
+      ],
+      green: [
+        "Boil water till hot.",
+        "Add green tea leaves/bag.",
+        "Steep for 2-3 minutes.",
+        "Strain into cup.",
+        "Sip the refreshing brew!"
+      ],
+      lemon: [
+        "Squeeze fresh lemon juice.",
+        "Add sugar & salt.",
+        "Mix with chilled soda/water.",
+        "Add ice cubes.",
+        "Enjoy refreshing lemonade!"
+      ]
+    };
+
+    const modal = document.getElementById("recipeModal");
+    const closeBtn = document.querySelector(".close");
+    const recipeTitle = document.getElementById("recipeTitle");
+    const recipeSteps = document.getElementById("recipeSteps");
+
+    document.querySelectorAll(".recipe-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-recipe");
+        recipeTitle.textContent = btn.parentElement.querySelector("h3").textContent + " Recipe";
+        recipeSteps.innerHTML = "<ul>" + recipes[key].map(step => <li>🍴 ${step}</li>).join("") + "</ul>";
+        modal.style.display = "block";
+      });
+    });
+
+    closeBtn.onclick = () => modal.style.display = "none";
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+  </script>
+</body>
+</html>
